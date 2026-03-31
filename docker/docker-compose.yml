@@ -1,0 +1,16 @@
+services:
+  prompt-workspace:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: prompt-workspace
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    volumes:
+      - ~/.prompts:/data/prompts
+      - ~/.prompts-app:/data/app
+    environment:
+      PROMPT_ROOT: /data/prompts
+      APP_DB_PATH: /data/app/app.db
+      HOST: 0.0.0.0
+      PORT: 3000
